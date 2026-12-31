@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoChain — Sustainable Supply Chain Management</title>
+  <meta name="description" content="EcoChain: Sistem manajemen rantai pasok berkelanjutan berbasis AI untuk industri distribusi di Indonesia. Mendukung SDGs 12 dan 13.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <!-- EcoChain Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================ -->
+  <!-- DEMO BANNER                                  -->
+  <!-- ============================================ -->
+  <div class="demo-banner">
+    <i data-lucide="flask-conical"></i>
+    Data simulasi untuk keperluan demo — EcoChain Prototype v1.0
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- MOBILE TOGGLE BUTTON                         -->
+  <!-- ============================================ -->
+  <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+    <i data-lucide="menu"></i>
+  </button>
+
+
+  <!-- ============================================ -->
+  <!-- SIDEBAR OVERLAY (mobile)                     -->
+  <!-- ============================================ -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+
+  <!-- ============================================ -->
+  <!-- SIDEBAR NAVIGASI                             -->
+  <!-- ============================================ -->
+  <aside class="sidebar" id="sidebar">
+    <!-- Logo -->
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">🌿</div>
+        <div class="logo-text"><span>EcoChain</span></div>
+      </div>
+    </div>
+
+    <!-- Menu Navigasi -->
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <i data-lucide="layout-dashboard"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-page="carbon">
+        <i data-lucide="cloud"></i>
+        <span>Carbon Calculator</span>
+      </a>
+      <a href="#" class="nav-item" data-page="supplier">
+        <i data-lucide="users"></i>
+        <span>Supplier Scoring</span>
+      </a>
+      <a href="#" class="nav-item" data-page="distribution">
+        <i data-lucide="truck"></i>
+        <span>Efisiensi Distribusi</span>
+      </a>
+      <a href="#" class="nav-item" data-page="esg">
+        <i data-lucide="bar-chart-3"></i>
+        <span>Laporan ESG</span>
+      </a>
+    </nav>
+
+    <!-- Footer Sidebar -->
+    <div class="sidebar-footer">
+      <p>© 2026 EcoChain<br>Mendukung SDGs 12 & 13</p>
+    </div>
+  </aside>
+
+
+  <!-- ============================================ -->
+  <!-- MAIN CONTENT                                 -->
+  <!-- ============================================ -->
+  <main class="main-content">
+
+    <!-- ========================================== -->
+    <!-- PAGE 1: DASHBOARD UTAMA                    -->
+    <!-- ========================================== -->
+    <section id="page-dashboard" class="page active">
+      <div class="page-header">
+        <h1>Dashboard Utama</h1>
+        <p>Ringkasan rantai pasok & status distribusi real-time</p>
+      </div>
+
+      <!-- Kartu Ringkasan Stok -->
+      <div class="stats-grid stagger-children" id="dashboard-stats">
+        <!-- Diisi oleh dashboard.js -->
+      </div>
+
+      <!-- Grafik Tren + Distribusi -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3><i data-lucide="trending-up"></i> Tren Stok per Kategori (6 Bulan)</h3>
+          <canvas id="stockTrendChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3><i data-lucide="pie-chart"></i> Status Distribusi</h3>
+          <canvas id="distributionStatusChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Kartu Status Distribusi -->
+      <div class="stats-grid stagger-children" id="distribution-stats">
+        <!-- Diisi oleh dashboard.js -->
+      </div>
+
+      <!-- Tabel Stok Real-Time -->
+      <div class="table-card">
+        <h3><i data-lucide="package"></i> Detail Stok Real-Time</h3>
+        <div class="table-responsive">
+          <table id="stock-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Produk</th>
+                <th>Kategori</th>
+                <th>Stok</th>
+                <th>Kapasitas</th>
+                <th>Satuan</th>
+                <th>Level</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="stock-table-body">
+              <!-- Diisi oleh dashboard.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- PAGE 2: CARBON FOOTPRINT CALCULATOR        -->
+    <!-- ========================================== -->
+    <section id="page-carbon" class="page">
+      <div class="page-header">
+        <h1>Carbon Footprint Calculator</h1>
+        <p>Hitung dan bandingkan estimasi emisi CO2 pengiriman Anda</p>
+      </div>
+
+      <!-- Kalkulator + Hasil -->
+      <div class="calculator-grid">
+        <!-- Form Kalkulator -->
+        <div class="card">
+          <h3><i data-lucide="calculator"></i> Kalkulator Emisi</h3>
+          <div class="form-group">
+            <label for="vehicle-select">Jenis Kendaraan</label>
+            <select id="vehicle-select">
+              <option value="">— Pilih Kendaraan —</option>
+              <!-- Diisi oleh carbon.js -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fuel-select">Jenis BBM</label>
+            <select id="fuel-select">
+              <option value="">— Pilih BBM —</option>
+              <!-- Diisi oleh carbon.js -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="distance-input">Jarak Tempuh (km)</label>
+            <input type="number" id="distance-input" placeholder="Contoh: 150" min="1" max="5000">
+          </div>
+          <button class="btn-primary" id="calculate-btn">
+            <i data-lucide="zap"></i>
+            Hitung Emisi CO2
+          </button>
+        </div>
+
+        <!-- Hasil Kalkulasi -->
+        <div class="card result-card" id="emission-result">
+          <div class="result-placeholder" id="result-placeholder">
+            <i data-lucide="cloud-off"></i>
+            <p>Isi form di samping lalu klik<br><strong>"Hitung Emisi CO2"</strong> untuk melihat hasil</p>
+          </div>
+          <div id="result-content" style="display:none;">
+            <div class="result-value">
+              <span class="number" id="emission-value">0</span>
+              <span class="unit">kg CO2</span>
+            </div>
+            <div class="result-insight" id="emission-insight"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grafik Perbandingan & Bulanan -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3><i data-lucide="bar-chart-2"></i> Perbandingan Emisi antar Kendaraan</h3>
+          <canvas id="vehicleComparisonChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3><i data-lucide="trending-down"></i> Total Emisi Bulanan (Tren)</h3>
+          <canvas id="monthlyEmissionChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- PAGE 3: SUPPLIER SUSTAINABILITY SCORING    -->
+    <!-- ========================================== -->
+    <section id="page-supplier" class="page">
+      <div class="page-header">
+        <h1>Supplier Sustainability Scoring</h1>
+        <p>Evaluasi dan peringkat keberlanjutan supplier dengan metode AHP</p>
+      </div>
+
+      <!-- Kartu Supplier Terbaik -->
+      <div id="best-supplier-card">
+        <!-- Diisi oleh supplier.js -->
+      </div>
+
+      <!-- Bobot AHP -->
+      <div class="weights-display" id="ahp-weights">
+        <!-- Diisi oleh supplier.js -->
+      </div>
+
+      <!-- Tabel Supplier + Radar Chart -->
+      <div class="supplier-grid">
+        <div class="table-card mb-0">
+          <h3><i data-lucide="list-ordered"></i> Peringkat Supplier</h3>
+          <div class="table-responsive">
+            <table id="supplier-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Supplier</th>
+                  <th>Lokasi</th>
+                  <th>Jarak</th>
+                  <th>Kendaraan</th>
+                  <th>Sertifikasi</th>
+                  <th>On-Time</th>
+                  <th>Skor</th>
+                  <th>Rating</th>
+                </tr>
+              </thead>
+              <tbody id="supplier-table-body">
+                <!-- Diisi oleh supplier.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h3><i data-lucide="radar"></i> Profil Supplier Terpilih</h3>
+          <div style="margin-bottom: 12px;">
+            <select id="supplier-select" style="width:100%; padding:10px 14px; background:var(--bg-primary); border:1px solid var(--border-color); border-radius:8px; color:var(--text-primary); font-family:inherit; font-size:0.85rem; outline:none;">
+              <!-- Diisi oleh supplier.js -->
+            </select>
+          </div>
+          <canvas id="supplierRadarChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- PAGE 4: ANALISIS EFISIENSI DISTRIBUSI      -->
+    <!-- ========================================== -->
+    <section id="page-distribution" class="page">
+      <div class="page-header">
+        <h1>Analisis Efisiensi Distribusi</h1>
+        <p>Perbandingan rute dan rekomendasi pengiriman optimal</p>
+      </div>
+
+      <!-- Kartu Rekomendasi Rute -->
+      <div id="best-route-card">
+        <!-- Diisi oleh distribution.js -->
+      </div>
+
+      <!-- Tabel Rute -->
+      <div class="table-card">
+        <h3><i data-lucide="map-pin"></i> Perbandingan Rute Pengiriman</h3>
+        <div class="table-responsive">
+          <table id="route-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Asal</th>
+                <th>Tujuan</th>
+                <th>Jarak (km)</th>
+                <th>Waktu (jam)</th>
+                <th>Kendaraan</th>
+                <th>BBM</th>
+                <th>Emisi (kg CO2)</th>
+                <th>Efisiensi</th>
+              </tr>
+            </thead>
+            <tbody id="route-table-body">
+              <!-- Diisi oleh distribution.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Grafik Efisiensi -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3><i data-lucide="bar-chart-horizontal"></i> Ranking Efisiensi Rute (Emisi/km)</h3>
+          <canvas id="routeEfficiencyChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3><i data-lucide="git-compare"></i> Perbandingan Jarak vs Emisi</h3>
+          <canvas id="distanceVsEmissionChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- PAGE 5: LAPORAN ESG                        -->
+    <!-- ========================================== -->
+    <section id="page-esg" class="page">
+      <div class="page-header">
+        <h1>Laporan ESG</h1>
+        <p>Environmental, Social, & Governance — Ringkasan dampak keberlanjutan</p>
+      </div>
+
+      <!-- ESG Summary Cards -->
+      <div class="esg-grid stagger-children">
+        <div class="esg-card environmental">
+          <div class="esg-icon">🌍</div>
+          <h3>Environmental</h3>
+          <div class="esg-value" id="esg-co2-value">0</div>
+          <div class="esg-label">kg CO2 Dikurangi</div>
+          <div class="esg-sub" id="esg-co2-sub"></div>
+        </div>
+        <div class="esg-card social">
+          <div class="esg-icon">👥</div>
+          <h3>Social</h3>
+          <div class="esg-value" id="esg-social-value">0</div>
+          <div class="esg-label">Pekerja Terdampak Positif</div>
+          <div class="esg-sub" id="esg-social-sub"></div>
+        </div>
+        <div class="esg-card governance">
+          <div class="esg-icon">🏛️</div>
+          <h3>Governance</h3>
+          <div class="esg-value" id="esg-gov-value">0%</div>
+          <div class="esg-label">Compliance Rate</div>
+          <div class="esg-sub" id="esg-gov-sub"></div>
+        </div>
+      </div>
+
+      <!-- Grafik ESG -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3><i data-lucide="trending-down"></i> CO2 Berhasil Dikurangi per Bulan</h3>
+          <canvas id="co2ReductionChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3><i data-lucide="target"></i> Kontribusi terhadap SDGs</h3>
+          <canvas id="sdgContributionChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Food Waste -->
+      <div class="card mb-28">
+        <h3><i data-lucide="apple"></i> Food Waste Prevention</h3>
+        <div class="food-waste-grid" id="food-waste-stats">
+          <!-- Diisi oleh esg.js -->
+        </div>
+      </div>
+
+      <!-- Target ESG Tahunan -->
+      <div class="card">
+        <h3><i data-lucide="flag"></i> Target ESG Tahunan 2026</h3>
+        <div class="target-list" id="esg-targets">
+          <!-- Diisi oleh esg.js -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ============================================ -->
+  <!-- SCRIPTS                                      -->
+  <!-- Urutan penting: data dulu, lalu modul fitur, -->
+  <!-- terakhir app.js untuk inisialisasi           -->
+  <!-- ============================================ -->
+  <script src="js/data.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/carbon.js"></script>
+  <script src="js/supplier.js"></script>
+  <script src="js/distribution.js"></script>
+  <script src="js/esg.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

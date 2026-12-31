@@ -1,0 +1,27 @@
+
+# Added for safe open-source publishing
+.env
+.env.local
+.env.prod
+.env.production
+.env.*.local
+!.env.example
+node_modules/
+vendor/
+.venv/
+.venv_old/
+venv/
+__pycache__/
+*.pyc
+.next/
+dist/
+build/
+.netlify/
+*.zip
+*.rar
+*.7z
+*.sqlite
+*.sqlite3
+*.db
+.DS_Store
+Thumbs.db
